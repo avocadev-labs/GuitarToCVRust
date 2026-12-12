@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/avocadev-labs/AvocadoSync/main/docs/avocado.schema.json",
+  "id": "guitar-to-cv",
+  "name": "GuitarToCV",
+  "type": "application",
+  "summary": "Tracks a guitar on the Fireface UCX II and sends unquantised pitch, gate and velocity CV.",
+  "bundleIdentifier": "com.dorcula.guitartocv",
+  "repository": "avocadev-labs/GuitarToCVRust",
+  "platforms": [
+    "macOS"
+  ],
+  "minimumMacOS": "12.0",
+  "architectures": [
+    "arm64"
+  ],
+  "tags": [
+    "CV",
+    "HARDWARE COMPANION"
+  ],
+  "components": [
+    {
+      "kind": "app",
+      "path": "GuitarToCV.app",
+      "destination": "/Applications/Avocado/Hardware Companions"
+    }
+  ],
+  "sync": [
+    {
+      "name": "Settings and calibration",
+      "path": "~/Library/Application Support/GuitarToCV",
+      "scope": "machine"
+    }
+  ],
+  "build": {
+    "command": "scripts/bundle.sh",
+    "products": [
+      "build/GuitarToCV.app"
+    ]
+  }
+}
